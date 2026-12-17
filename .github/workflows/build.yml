@@ -18,7 +18,7 @@ jobs:
           gradle-version: '8.9'
       - name: Préparer le projet
         run: |
-          unzip -o android-project.zip -d android
+          unzip -o "$(ls meteo-android-v*.zip | sort -V | tail -1)" -d android
           mkdir -p android/app/src/main/res/mipmap-xxxhdpi
           cp icon-192.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
       - name: Compiler l'APK
